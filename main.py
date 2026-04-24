@@ -1,5 +1,5 @@
 def main():
-    print("Hello from Agentic Technologies ,Autonomous_HR_Assistant!")
+    print("Hello from Agentic Technologies: HR_Assistant")
 
 
 if __name__ == "__main__":
