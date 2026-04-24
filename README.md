@@ -1,21 +1,21 @@
 <div align="center">
 
-![Agentic Technologies Hero](./docs/assets/hero.png)
+![Autonomous HR Assistant Hero](./docs/assets/hero.png)
 
-# 🚀 Agentic Technologies Assistant
+# 🚀 Autonomous HR Assistant
 
 ### **An Intelligent, AI-Powered Human Resources Management System**
 *Streamline HR operations at Agentic Technologies with MCP integration and automated workflows.*
 
-[![MCP Protocol](https://img.shields.io/badge/MCP-2025.11.25-6366f1?style=for-the-badge)](https://modelcontextprotocol.io)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Claude Optimized](https://img.shields.io/badge/Claude-Optimized-D97706?style=for-the-badge&logo=anthropic&logoColor=white)](https://claude.ai)
+[![GitHub Stars](https://img.shields.io/github/stars/Sindhura942/AutonomousHRAssistant?style=for-the-badge)](https://github.com/Sindhura942/AutonomousHRAssistant/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Sindhura942/AutonomousHRAssistant?style=for-the-badge)](https://github.com/Sindhura942/AutonomousHRAssistant/network/members)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 ---
 
 ## 📺 Live Demo
 
-![Agentic Technologies Demo](./docs/assets/demo.webp)
+![Autonomous HR Demo](./docs/assets/demo.webp)
 
 ---
 
@@ -23,31 +23,30 @@
 
 ## 🎯 Overview
 
-**Agentic Technologies Assistant** is a cutting-edge HR management system built on the **Model Context Protocol (MCP)**. It empowers AI agents (like Claude) to perform complex HR tasks autonomously—from onboarding new hires and scheduling introductory meetings to managing leaves and support tickets.
+**Autonomous HR Assistant** is a state-of-the-art HR management system built using the **Model Context Protocol (MCP)**. Designed for **Agentic Technologies**, it allows AI agents to handle the heavy lifting of HR operations—from onboarding and culture-focused introductory meetings to leave management and support ticketing.
 
-Built for the futuristic culture of **Agentic Technologies**, it transforms traditional HR into a seamless, intelligent experience.
+This project demonstrates the power of agentic workflows in transforming enterprise operations into high-efficiency, automated systems.
 
 ---
 
 ## ✨ Core Features
 
 ### 👥 Employee Management
-- **Smart Onboarding**: Automatically register employees and assign managers.
-- **Deep Search**: Instantly retrieve detailed employee profiles by name or ID.
-- **Org Hierarchy**: Maintain and query reporting structures effortlessly.
+- **Intelligent Onboarding**: Seamlessly register employees and automate manager assignments.
+- **Introductory Meetings**: **[NEW]** Automatically schedule sessions between new hires and managers to discuss culture, goals, and expectations.
+- **Deep Directory**: Search and retrieve comprehensive employee data instantly.
 
-### 📅 Meeting & Leave Coordination
-- **Introductory Meetings**: **[NEW]** Automatically arrange meetings between new hires and managers to discuss responsibilities, expectations, and company culture.
-- **Intelligent Scheduling**: Create, update, or cancel meetings with AI-driven conflict resolution.
-- **Leave Self-Service**: Check balances, apply for leave, and view history in seconds.
+### 📅 Smart Coordination
+- **Meeting Manager**: Schedule, reschedule, or cancel meetings with AI-driven conflict resolution.
+- **Leave Self-Service**: Check balances, apply for leaves, and track history in real-time.
 
-### 🎫 Ticket & Support Desk
-- **Automated Issue Tracking**: Create and manage HR support tickets for equipment or policy queries.
-- **Status Monitoring**: Real-time updates on ticket progress and resolutions.
+### 🎫 Support & Issue Tracking
+- **Automated Ticketing**: Raise tickets for equipment (Laptops, IDs) or HR support.
+- **Workflow Management**: Update ticket statuses and track resolutions efficiently.
 
 ### 📧 Communication Hub
-- **Rich Notifications**: Send professional HTML emails for onboarding, announcements, and alerts.
-- **Secure Delivery**: Integrated with SMTP (Gmail optimized) with full TLS support.
+- **Professional Notifications**: Automated HTML/Plain-text emails for all HR events.
+- **Secure Integration**: SMTP-ready with mandatory TLS encryption.
 
 ---
 
@@ -55,16 +54,17 @@ Built for the futuristic culture of **Agentic Technologies**, it transforms trad
 
 ```mermaid
 graph TD
-    Client[Claude Desktop / IDE] -->|JSON-RPC| MCP[MCP Server]
-    MCP -->|Tools| Managers[HR Managers]
-    Managers -->|Data| DB[(HR Database)]
-    Managers -->|Mail| SMTP[Gmail SMTP]
+    Client[Claude Desktop / AI Agent] -->|JSON-RPC| MCP[MCP Server]
+    MCP -->|Tools| Managers[HR Service Layer]
+    Managers -->|Data| DB[(In-Memory Database)]
+    Managers -->|Mail| SMTP[Secure SMTP Server]
     
-    subgraph "HR Managers"
+    subgraph "HR Service Layer"
         EM[EmployeeManager]
         LM[LeaveManager]
         MM[MeetingManager]
         TM[TicketManager]
+        ES[EmailSender]
     end
 ```
 
@@ -73,36 +73,36 @@ graph TD
 ## 🚀 Quick Start
 
 ### 1. Prerequisites
-- [Python 3.10+](https://www.python.org/)
-- [uv](https://github.com/astral-sh/uv) (Recommended for package management)
+- **Python 3.10+**
+- **[uv](https://github.com/astral-sh/uv)** (Recommended high-performance package manager)
 
 ### 2. Installation
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/agentic-technologies-assistant.git
-cd agentic-technologies-assistant
+git clone https://github.com/Sindhura942/AutonomousHRAssistant.git
+cd AutonomousHRAssistant
 
-# Setup virtual environment and install dependencies
+# Install dependencies using uv
 uv sync
 ```
 
-### 3. Environment Setup
+### 3. Environment Configuration
 Create a `.env` file in the root directory:
 ```env
 CB_EMAIL="your-email@gmail.com"
-CB_EMAIL_PWD="your-app-password"
+CB_EMAIL_PWD="your-app-specific-password"
 ```
 
 ---
 
 ## 🔌 Connecting to Claude Desktop
 
-To use this assistant with **Claude Desktop**, add the following configuration to your `claude_desktop_config.json`:
+Add this configuration to your `claude_desktop_config.json` to start using the assistant:
 
 ```json
 {
   "mcpServers": {
-    "agentic-technologies": {
+    "autonomous-hr": {
       "command": "/Users/sindhuram/Downloads/Agentic_HR_Assistant/.venv/bin/python",
       "args": [
         "/Users/sindhuram/Downloads/Agentic_HR_Assistant/server.py"
@@ -116,45 +116,38 @@ To use this assistant with **Claude Desktop**, add the following configuration t
 }
 ```
 
-> [!TIP]
-> Make sure to use the absolute path to your `.venv/bin/python` and `server.py` file.
+> [!NOTE]
+> Ensure the paths are absolute and point to your local installation directory.
 
 ---
 
-## 🛠️ Available Tools (13)
+## 🛠️ Available Tools (13 Core Capabilities)
 
 | Category | Tool | Description |
 | :--- | :--- | :--- |
-| **Employees** | `add_employee` | Register a new team member |
-| | `get_employee_details` | Fetch comprehensive employee info |
-| **Leaves** | `apply_leave` | Process a new leave request |
-| | `get_employee_leave_balance` | Check remaining leave days |
-| | `get_leave_history` | View historical leave records |
-| **Meetings** | `schedule_introductory_meeting` | **[NEW]** Setup a Culture & Expectations session |
-| | `schedule_meeting` | Create a new calendar event |
-| | `cancel_meeting` | Remove a scheduled meeting |
-| | `get_meetings` | List upcoming meetings for an employee |
-| **Tickets** | `create_ticket` | Log a support or equipment request |
-| | `list_tickets` | View tickets with status filtering |
-| | `update_ticket_status` | Advance ticket through workflow |
-| **Comms** | `send_email` | Send rich HTML or plain text emails |
-
----
-
-## 🔐 Security & Compliance
-
-- **Encrypted Comms**: All email transmissions use mandatory TLS encryption.
-- **Environment Isolation**: Sensitive credentials are never hardcoded, using `.env` or system variables.
-- **Validated Inputs**: Robust Pydantic-based validation for all tool inputs.
+| **Onboarding** | `schedule_introductory_meeting` | **New:** Arrange Culture & Goals session |
+| | `add_employee` | Register new hires |
+| **Directory** | `get_employee_details` | Search employee profiles |
+| **Meetings** | `schedule_meeting` | Create calendar events |
+| | `get_meetings` | List upcoming sessions |
+| | `cancel_meeting` | Remove scheduled meetings |
+| **Leaves** | `apply_leave` | Submit leave requests |
+| | `get_employee_leave_balance` | View remaining days |
+| | `get_leave_history` | Audit trail of absences |
+| **Tickets** | `create_ticket` | Raise support/equipment requests |
+| | `list_tickets` | Filter and view tickets |
+| | `update_ticket_status` | Manage resolution workflow |
+| **Comms** | `send_email` | Send automated notifications |
 
 ---
 
 <div align="center">
 
-### ⭐ Star us on GitHub if you like this project!
+### ⭐ Support the Project
+If you find this project helpful, please give it a star on **[GitHub](https://github.com/Sindhura942/AutonomousHRAssistant)**!
 
-**[Documentation](./docs)** • **[Report Bug](https://github.com/yourusername/agentic-technologies-assistant/issues)** • **[Request Feature](https://github.com/yourusername/agentic-technologies-assistant/issues)**
+**[Report Issue](https://github.com/Sindhura942/AutonomousHRAssistant/issues)** • **[Request Feature](https://github.com/Sindhura942/AutonomousHRAssistant/issues)**
 
-**Made with ❤️ by the Agentic Technologies Team**
+**Made with ❤️ by Sindhura Mulpuri**
 
 </div>
